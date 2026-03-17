@@ -1,0 +1,298 @@
+.bookingSection {
+  padding: var(--spacing-4xl) 0;
+  background: relative;
+  overflow: hidden;
+  position: relative;
+  z-index: 10;
+}
+
+.bookingSection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 70% 50%, rgba(29, 78, 216, 0.05) 0%, rgba(255, 255, 255, 0) 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-xl);
+}
+
+.bookingContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-3xl);
+  align-items: center;
+  background: #ffffff;
+  border-radius: var(--border-radius-3xl);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0,0,0,0.02);
+  padding: var(--spacing-2xl);
+}
+
+@media (min-width: 1024px) {
+  .bookingContainer {
+    grid-template-columns: 1.1fr 0.9fr;
+    padding: var(--spacing-3xl);
+    gap: var(--spacing-4xl);
+  }
+}
+
+/* Left Column: Info */
+.infoColumn {
+  display: flex;
+  flex-direction: column;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--brand-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--spacing-md);
+}
+
+.badgeLine {
+  width: 30px;
+  height: 2px;
+  background-color: var(--brand-primary);
+}
+
+.title {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-md);
+  letter-spacing: -0.02em;
+}
+
+.highlight {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: var(--spacing-2xl);
+  max-width: 90%;
+}
+
+.subtitle strong {
+  color: var(--brand-primary);
+  font-weight: 700;
+}
+
+/* Trust Indicators */
+.trustIndicators {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.trustItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-lg);
+  background: rgba(29, 78, 216, 0.02);
+  border: 1px solid rgba(29, 78, 216, 0.05);
+  transition: all var(--transition-normal);
+}
+
+.trustItem:hover {
+  transform: translateX(10px);
+  background: rgba(29, 78, 216, 0.05);
+  border-color: rgba(29, 78, 216, 0.1);
+}
+
+.trustIconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+.trustIcon {
+  color: var(--brand-primary);
+}
+
+.trustText h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.trustText p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* Right Column: Premium Form */
+.formColumn {
+  position: relative;
+  z-index: 1;
+}
+
+.formBackdrop {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  bottom: -20px;
+  left: -20px;
+  background: var(--brand-gradient);
+  border-radius: var(--border-radius-3xl);
+  opacity: 0.05;
+  filter: blur(20px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.bookingForm {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0,0,0,0.05);
+  border-radius: var(--border-radius-2xl);
+  padding: var(--spacing-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.formTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+  text-align: center;
+}
+
+.formSubtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  text-align: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.inputGroup {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 1.25rem;
+  color: var(--text-light);
+  pointer-events: none;
+  transition: color var(--transition-fast);
+  z-index: 2;
+}
+
+.inputGroup:focus-within .inputIcon {
+  color: var(--brand-primary);
+}
+
+.inputField {
+  width: 100%;
+  padding: 1.15rem 1.25rem 1.15rem 3.5rem;
+  border-radius: var(--border-radius-lg);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-family-sans);
+  font-size: 1rem;
+  color: var(--text-primary);
+  transition: all var(--transition-normal);
+  outline: none;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.inputField::placeholder {
+  color: var(--text-light);
+}
+
+.inputField:focus {
+  background: #ffffff;
+  border-color: rgba(29, 78, 216, 0.3);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.1), inset 0 2px 4px rgba(0,0,0,0.01);
+}
+
+.submitBtn {
+  position: relative;
+  background: var(--brand-gradient);
+  color: white;
+  padding: 1.25rem;
+  border-radius: var(--border-radius-lg);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  transition: all var(--transition-normal);
+  overflow: hidden;
+  margin-top: var(--spacing-sm);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(29, 78, 216, 0.2);
+}
+
+.submitBtn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: all 0.5s ease;
+}
+
+.submitBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(29, 78, 216, 0.3);
+}
+
+.submitBtn:hover::before {
+  left: 100%;
+}
+
+.btnGlow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--brand-primary);
+  filter: blur(15px);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  z-index: -1;
+}
+
+.submitBtn:hover .btnGlow {
+  opacity: 0.5;
+}
